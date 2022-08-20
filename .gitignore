@@ -8,3 +8,6 @@ bts.db
 
 # cache files
 **/__pycache__/
+
+# README
+README.md
