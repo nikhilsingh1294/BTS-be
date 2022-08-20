@@ -4,9 +4,11 @@ from typing import List
 
 from db.db_setup import get_db
 from fastapi import APIRouter, Depends, HTTPException, status
+from schemas.tickets import Ticket
 from schemas.users import User, UserCreate, UserUpdate
 from sqlalchemy.orm import Session
 from utils import users_crud
+from utils.tickets_crud import get_user_tickets
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
@@ -55,3 +57,12 @@ async def update_a_user(
         db, user_name=user_name, user_params=user_params
     )
     return updated_user
+
+
+@router.get(
+    "/{user_name}/tickets", response_model=List[Ticket], status_code=status.HTTP_200_OK
+)
+async def list_user_tickets(
+    user_name: str, skip: int = 0, limit: int = 100, db: Session = Depends(get_db)
+):
+    return get_user_tickets(db, user_name=user_name, skip=skip, limit=limit)
