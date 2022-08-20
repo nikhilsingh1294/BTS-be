@@ -33,7 +33,7 @@ async def create_new_user(new_user_details: UserCreate, db: Session = Depends(ge
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="User name is already registered",
         )
-    if users_crud.get_user_by_email(db, new_user_details.email):
+    elif users_crud.get_user_by_email(db, new_user_details.email):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Email is already registered",
