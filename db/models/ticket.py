@@ -1,7 +1,7 @@
 import enum
 
 from db.db_setup import Base
-from sqlalchemy import Column, Enum, String
+from sqlalchemy import Column, Enum, ForeignKey, String
 
 
 class TicketType(enum.IntEnum):
@@ -25,3 +25,4 @@ class Ticket(Base):
     desc = Column(String)
     ticket_type = Column(Enum(TicketType))
     sev = Column(Enum(Severity))
+    owner = Column(String, ForeignKey("Users.user_name"), nullable=False)
