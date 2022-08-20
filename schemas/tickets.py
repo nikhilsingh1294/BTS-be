@@ -9,6 +9,7 @@ class Ticket(BaseModel):
     desc: str
     ticket_type: int
     sev: int
+    owner: str
 
     class Config:
         orm_mode = True
@@ -19,6 +20,7 @@ class TicketCreate(BaseModel):
     desc: str
     ticket_type: int
     sev: int
+    owner: str
 
 
 class TicketUpdate(BaseModel):
@@ -26,3 +28,4 @@ class TicketUpdate(BaseModel):
     desc: Optional[str] = None
     ticket_type: Optional[int] = None
     sev: Optional[int] = None
+    owner: Optional[str] = None
