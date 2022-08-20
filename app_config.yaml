@@ -1,0 +1,4 @@
+app:
+  title: BTS
+  description: Bug Tracking System
+  version: v1.0
