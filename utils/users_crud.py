@@ -2,6 +2,8 @@ from uuid import uuid4
 
 from db.models.user import User
 from schemas.users import UserCreate, UserUpdate
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
 from sqlalchemy.orm import Session
 
 
@@ -13,8 +15,14 @@ def get_user_by_email(db: Session, email: str):
     return db.query(User).filter(User.email == email).first()
 
 
-def get_user_by_user_name(db: Session, user_name: str):
-    return db.query(User).filter(User.user_name == user_name).first()
+# def get_user_by_user_name(db: Session, user_name: str):
+#     return db.query(User).filter(User.user_name == user_name).first()
+
+
+async def get_user_by_user_name(db: AsyncSession, user_name: str):
+    query = select(User).where(User.user_name == user_name)
+    result = await db.execute(query)
+    return result.scalar_one_or_none()
 
 
 def get_users(db: Session, skip: int = 0, limit: int = 100):

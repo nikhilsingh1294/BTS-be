@@ -2,10 +2,11 @@
 
 from typing import List
 
-from db.db_setup import get_db
+from db.db_setup import async_get_db, get_db
 from fastapi import APIRouter, Depends, HTTPException, status
 from schemas.tickets import Ticket
 from schemas.users import User, UserCreate, UserUpdate
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Session
 from utils import users_crud
 from utils.tickets_crud import get_user_tickets
@@ -19,8 +20,8 @@ async def get_all_users(skip: int = 0, limit: int = 100, db: Session = Depends(g
 
 
 @router.get("/{user_name}", response_model=User, status_code=status.HTTP_200_OK)
-async def get_a_user(user_name: str, db: Session = Depends(get_db)):
-    user = users_crud.get_user_by_user_name(db, user_name=user_name)
+async def get_a_user(user_name: str, db: AsyncSession = Depends(async_get_db)):
+    user = await users_crud.get_user_by_user_name(db, user_name=user_name)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="User not found"
